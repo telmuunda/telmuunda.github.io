@@ -8,14 +8,14 @@
 		<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+		<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Schibsted+Grotesk:wght@400;700;900&display=swap" rel="stylesheet" />
 		<link rel="stylesheet" href="assets/css/portfolio.css" />
 	</head>
 	<body>
 		<script src="assets/js/theme.js"></script>
 		<header class="site-header">
 			<div class="site-header-inner">
-				<a class="brand" href="#about">TELMUUN DAVAADALAI</a>
+				<a class="brand" href="#about"><span class="brand-dot" aria-hidden="true"></span>Telmuun Davaadalai</a>
 				<nav class="top-nav" aria-label="Section Menu">
 					<a class="nav-link active" href="#about">About</a>
 					<a class="nav-link" href="#work">Work</a>
@@ -23,117 +23,140 @@
 					<a class="nav-link" href="#projects">Projects</a>
 					<a class="nav-link" href="#contact">Contact</a>
 				</nav>
-				<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">
-					<svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-						<circle cx="12" cy="12" r="4"></circle>
-						<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
-					</svg>
-					<svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-						<path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
-					</svg>
+				<button class="theme-toggle" id="themeToggle" type="button">
+					<span class="theme-icon theme-icon-moon">Night</span>
+					<span class="theme-icon theme-icon-sun">Day</span>
 				</button>
 			</div>
 		</header>
 
-		<main class="content-shell">
-				<section class="section intro" id="about">
-					<div class="intro-grid">
-						<div>
-							<h1>Biography</h1>
-							<p>I'm a senior at Mongol Aspiration International School. I enjoy solving
-								challenging problems in physics and astrophysics. I am currently preparing to qualify for
-								the national physics olympiad team and participate in the APhO and IPhO.
-								I was part of Mongolia's astronomy and astrophysics team for the 19th IOAA.
-							</p>
-							<p>
-								Previously, I studied at Logarithm, where I first became interested in physics.
-								Sharing knowledge is important to me, so feel free to contact me at
-								<a href="mailto:27d_telmuun.d@mongolaspiration.edu.mn">27d_telmuun.d@mongolaspiration.edu.mn</a> for physics-related
-								inquiries. For other questions, you can reach me at
-								<a href="mailto:telmuun2020temka123@gmail.com">telmuun2020temka123@gmail.com</a>.
-							</p>
-						</div>
-							<div class="portrait-wrap">
-								<div class="portrait-panel">
-									<img src="files/telmuun01.jpg" alt="Portrait of Telmuun" width="1315" height="1315" />
-								</div>
-								<div class="portrait-caption">
-								<div class="portrait-name">Telmuun Davaadalai</div>
-								<div class="portrait-links">
-									<a href="mailto:telmuundavaadalai@gmail.com" aria-label="Email Telmuun">
-										<img src="files/gmaillogo.png" alt="" />
-									</a>
-									<a href="https://www.instagram.com/telmuun_davaadalai/" target="_blank" rel="noreferrer" aria-label="Instagram">
-										<img src="files/instagramlogo.avif" alt="" />
-									</a>
-								</div>
-							</div>
-						</div>
+		<main class="content-shell ends-with-band">
+			<section class="section intro" id="about">
+				<div class="intro-grid">
+					<div>
+						<h1 class="display">Biography</h1>
+						<p>I'm a senior at Mongol Aspiration International School. I enjoy solving
+							challenging problems in physics and astrophysics. I am currently preparing to qualify for
+							the national physics olympiad team and participate in the APhO and IPhO.
+							I was part of Mongolia's astronomy and astrophysics team for the 19th IOAA.
+						</p>
+						<p>
+							Previously, I studied at Logarithm, where I first became interested in physics.
+							Sharing knowledge is important to me, so feel free to contact me at
+							<a href="mailto:27d_telmuun.d@mongolaspiration.edu.mn">telmuun@mais.edu</a> for physics-related
+							inquiries. For other questions, you can reach me at
+							<a href="mailto:telmuun2020temka123@gmail.com">telmuun@gmail.com</a>.
+						</p>
 					</div>
-				</section>
+					<figure class="portrait">
+						<img src="files/telmuun01.jpg" alt="Portrait of Telmuun" width="1315" height="1315" />
+						<figcaption>
+							<span class="portrait-name">Telmuun Davaadalai</span>
+							<span class="portrait-links">
+								<a href="mailto:telmuundavaadalai@gmail.com" aria-label="Email Telmuun">
+									<img src="files/gmaillogo.png" alt="" />
+								</a>
+								<a href="https://www.instagram.com/telmuun_davaadalai/" target="_blank" rel="noreferrer" aria-label="Instagram">
+									<img src="files/instagramlogo.avif" alt="" />
+								</a>
+							</span>
+						</figcaption>
+					</figure>
+				</div>
+			</section>
 
-				<section class="section" id="work">
-					<h2 class="section-title">Work</h2>
-					<div class="card-grid">
-						<article class="card">
-							<h3>Axiom Interactive</h3>
+			<section class="section" id="work">
+				<h2 class="section-title">Work</h2>
+				<ul class="row-list work-list">
+					<li class="work-row">
+						<h3>Axiom Interactive</h3>
+						<div>
 							<p>A STEM project that uses simulations to develop intuition in physics and mathematics.
 								I hope it becomes a useful resource for learners.</p>
-							<p class="card-link"><a class="inline-link" href="https://physics-a2.vercel.app" target="_blank" rel="noreferrer">Open Axiom Interactive</a></p>
-						</article>
-						<article class="card">
-							<h3>Physics Blogs</h3>
-							<p>I publish biweekly posts exploring non-traditional approaches to physics, sharing the latest
-								news in the field, and presenting problems I develop for readers to solve and think about.</p>
-						</article>
-					</div>
-				</section>
+							<p class="row-links">
+								<a href="https://physics-a2.vercel.app" target="_blank" rel="noreferrer">Open Axiom Interactive</a>
+								<a href="https://github.com/telmuunda/Physics-A2-" target="_blank" rel="noreferrer">View Axiom Interactive on GitHub</a>
+							</p>
+						</div>
+					</li>
+					<li class="work-row">
+						<h3>a2chem</h3>
+						<div>
+							<p>Study/Review web-app for A level students.</p>
+							<p class="row-links">
+								<a href="https://telmuunda.github.io/a2chem/" target="_blank" rel="noreferrer">Open a2chem</a>
+								<a href="https://github.com/telmuunda/a2chem" target="_blank" rel="noreferrer">View a2chem on GitHub</a>
+							</p>
+						</div>
+					</li>
+					<li class="work-row">
+						<h3 lang="mn">ҮГЭ</h3>
+						<div>
+							<p>ҮГЭ is an app and website that helps people learn the traditional Mongolian script and checks their handwriting through the phone camera.</p>
+							<p class="row-links">
+								<a href="https://telmuunda.github.io/UGE/" target="_blank" rel="noreferrer">Open ҮГЭ</a>
+								<a href="https://github.com/telmuunda/UGE" target="_blank" rel="noreferrer">View ҮГЭ on GitHub</a>
+							</p>
+						</div>
+					</li>
+					<li class="work-row">
+						<h3>beta-iota-lambda</h3>
+						<div>
+							<p>Platform for learning and advancing physics knowledge for Olympiad preparation, made by students, for students. In both Mongolian and English, students can interact with simulations, read quality notes and access problem sets.</p>
+							<p class="row-links">
+								<a href="https://telmuunda.github.io/beta-iota-lambda/" target="_blank" rel="noreferrer">Open beta-iota-lambda</a>
+								<a href="https://github.com/telmuunda/beta-iota-lambda" target="_blank" rel="noreferrer">View beta-iota-lambda on GitHub</a>
+							</p>
+						</div>
+					</li>
+					<li class="work-row">
+						<h3>Mongolian-latin-cyrillic</h3>
+						<div>
+							<p>A tool aimed at making typing in Mongolian much easier [MacOS only]. You simply write in latin letters, which get converted into cyrillic instantaneously.</p>
+							<p class="row-links">
+								<a href="https://github.com/telmuunda/Mongolian-latin-cyrillic" target="_blank" rel="noreferrer">View Mongolian-latin-cyrillic on GitHub</a>
+							</p>
+						</div>
+					</li>
+				</ul>
+			</section>
 
-				<section class="section" id="projects">
-					<h2 class="section-title">Projects</h2>
-					<div class="card-grid project-grid">
-						<a class="card photo-card project-link" href="photography.html">
-							<div class="photo-card-image">
-								<img src="files/gallery/5-IMG_20260101_135800.jpg" alt="The underside of a curved bridge with a red railing against a blue sky" width="1807" height="2400" />
-							</div>
-							<h3>Photography Portfolio</h3>
-							<p>The best of my collection</p>
-						</a>
-						<a class="card blog-card project-link" href="blog.html">
-							<img class="blog-card-image" src="files/blog-physics.png" alt="Colorful chalk-like diagrams of orbits and equations on a dark background" />
-							<h3>Blogs</h3>
-							<p>Thoughts, explanations, and study notes.</p>
-						</a>
-					</div>
-				</section>
+			<section class="section" id="projects">
+				<h2 class="section-title">Projects</h2>
+				<div class="project-grid">
+					<a class="project-link" href="photography.html">
+						<img src="files/gallery/5-IMG_20260101_135800.jpg" alt="The underside of a curved bridge with a red railing against a blue sky" width="1807" height="2400" />
+						<h3>Photography Portfolio</h3>
+						<p>The best of my collection</p>
+					</a>
+					<a class="project-link" href="blog.html">
+						<img src="files/blog-physics.png" alt="Colorful chalk-like diagrams of orbits and equations on a dark background" />
+						<h3>Blogs</h3>
+						<p>Thoughts, explanations, and study notes.</p>
+					</a>
+				</div>
+			</section>
 
-				<section class="section" id="contact">
+			<section class="section band band-grid sky-band" id="contact">
+				<div class="band-text">
 					<h2 class="section-title">Contact</h2>
-					<div class="contact-box">
-						<p>Feel free to ask questions about physics, A-levels and more.</p>
-						<ul class="contact-list">
-							<li>
-								<a class="contact-item" href="mailto:telmuundavaadalai@gmail.com">
-									<img class="contact-icon" src="files/gmaillogo.png" alt="" />
-									<span>telmuundavaadalai@gmail.com</span>
-								</a>
-							</li>
-							<li>
-								<a class="contact-item" href="https://github.com/telmuunda" target="_blank" rel="noreferrer">
-									<img class="contact-icon github-logo-dark" src="files/Githubwhite.png" alt="" />
-									<span>GitHub</span>
-								</a>
-							</li>
-							<li>
-								<a class="contact-item" href="https://www.instagram.com/telmuun_davaadalai/" target="_blank" rel="noreferrer">
-									<img class="contact-icon" src="files/instagramlogo.avif" alt="" />
-									<span>Instagram</span>
-								</a>
-							</li>
-						</ul>
-					</div>
-				</section>
-			</main>
+					<p class="band-lead">Feel free to ask questions about physics, A-levels and more.</p>
+					<p><a class="band-email" href="mailto:telmuundavaadalai@gmail.com">telmuundavaadalai@gmail.com</a></p>
+					<p class="row-links">
+						<a href="https://github.com/telmuunda" target="_blank" rel="noreferrer">GitHub</a>
+						<a href="https://www.instagram.com/telmuun_davaadalai/" target="_blank" rel="noreferrer">Instagram</a>
+					</p>
+				</div>
+				<svg class="mark" viewBox="0 0 120 112" aria-hidden="true" focusable="false">
+					<path class="arc arc-1" pathLength="1" d="M18.4 51.8A42 42 0 1 1 82.3 81.6" />
+					<path class="arc arc-2" pathLength="1" d="M32.4 50.9A28 28 0 1 1 70.5 72.0" />
+					<path class="arc arc-3" pathLength="1" d="M46.5 49.6A14 14 0 1 1 62.4 59.8" />
+					<circle class="mark-dot" cx="60" cy="46" r="6" />
+					<path class="ridge" pathLength="1" d="M4 104 44 97 60 106 80 96 104 93 117 97" />
+				</svg>
+			</section>
+		</main>
+		<script src="assets/js/sky.js"></script>
 
 		<script>
 			const sections = [...document.querySelectorAll('.section')];
