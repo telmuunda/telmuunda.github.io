@@ -107,10 +107,10 @@ def make_post_page(title, published, body, summary=""):
 \t<link rel="preconnect" href="https://fonts.googleapis.com" />
 \t<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 \t<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Schibsted+Grotesk:wght@400;700;900&display=swap" rel="stylesheet" />
-\t<link rel="stylesheet" href="../assets/css/portfolio.css" />
+\t<link rel="stylesheet" href="../assets/css/portfolio.css?v=20261208" />
 </head>
 <body>
-\t<script src="../assets/js/theme.js"></script>
+\t<script src="../assets/js/theme.js?v=20261208"></script>
 \t<header class="site-header">
 \t\t<div class="site-header-inner">
 \t\t\t<a class="brand" href="../index.html#projects"><span class="brand-dot" aria-hidden="true"></span>Telmuun Davaadalai</a>

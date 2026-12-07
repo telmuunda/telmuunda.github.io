@@ -79,12 +79,24 @@
 	var sky = document.createElement('div');
 	sky.className = 'about-sky';
 	sky.setAttribute('aria-hidden', 'true');
+	// Lay the sky out behind the page here rather than only in the stylesheet, so it can
+	// never push the page down, even if a browser still has an older stylesheet cached.
+	sky.style.cssText = 'position:absolute;top:0;left:0;width:100%;overflow:hidden;pointer-events:none;z-index:-1;';
+
+	// Night mode only: follow the theme toggle
+	function showForTheme() {
+		sky.style.display = document.body.classList.contains('dark-mode') ? 'block' : 'none';
+	}
+	new MutationObserver(showForTheme).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
 	var dots = STARS.map(function (entry, index) {
 		var magnitude = entry[2];
 		var star = document.createElement('span');
 		var size = magnitude < 0.5 ? 5.5 : magnitude < 1.5 ? 4.5 : magnitude < 2.3 ? 3.5 : magnitude < 3 ? 2.8 : 2.2;
 		star.className = 'star';
+		star.style.position = 'absolute';
+		star.style.borderRadius = '50%';
+		star.style.background = '#f5f6f8';
 		star.style.width = star.style.height = size + 'px';
 		star.style.setProperty('--peak', (magnitude < 1.5 ? 1 : magnitude < 2.5 ? 0.9 : 0.75).toString());
 		// Fixed, varied twinkle timing (derived from the index, so every visit looks the same)
@@ -121,6 +133,7 @@
 		});
 	}
 
+	showForTheme();
 	layout();
 	window.addEventListener('resize', layout);
 	window.addEventListener('load', layout);
