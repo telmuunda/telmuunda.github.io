@@ -498,30 +498,7 @@ body.light-mode .theme-icon-moon {
   }
 }
 
-/* Variant 1 – star trails: each ring turns at its own speed, like a long exposure */
-[data-sky="trails"] .arc-1 {
-  animation-duration: 140s;
-}
-
-[data-sky="trails"] .arc-2 {
-  animation-duration: 70s;
-}
-
-[data-sky="trails"] .arc-3 {
-  animation-duration: 28s;
-}
-
-[data-sky="trails"] .mark-dot {
-  animation: pole-star 5s ease-in-out infinite;
-}
-
-@keyframes pole-star {
-  50% {
-    transform: scale(1.35);
-  }
-}
-
-/* Variant 2 – star field: twinkling stars and the odd shooting star */
+/* Variant 1 – star field: twinkling stars and the odd shooting star */
 .sky-stars {
   position: absolute;
   inset: 0;
@@ -540,8 +517,37 @@ body.light-mode .theme-icon-moon {
 
 @keyframes twinkle {
   to {
-    opacity: 0.9;
+    opacity: var(--peak, 0.9);
   }
+}
+
+/* Fixed June 18 sky behind the biography (june-sky.js), Night mode only */
+body {
+  position: relative;
+}
+
+.content-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.about-sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body:not(.dark-mode) .about-sky {
+  display: none;
+}
+
+.about-sky .star {
+  transform: translate(-50%, -50%);
+  opacity: calc(var(--peak, 0.9) * 0.55);
 }
 
 .shooting-star {
@@ -576,30 +582,84 @@ body.light-mode .theme-icon-moon {
   }
 }
 
-/* Variant 3 – draw: the mark traces itself in, then turns slowly */
-[data-sky="draw"]:not(.is-visible) .mark > * {
+/* In the bands, the star field fades in and the shooting stars start only while the band is on screen */
+[data-sky="stars"]:not(.is-visible) .sky-stars {
   opacity: 0;
 }
 
-[data-sky="draw"].is-visible .arc,
-[data-sky="draw"].is-visible .ridge {
-  animation: draw-line 1.4s cubic-bezier(0.6, 0, 0.2, 1) both, mark-turn 90s linear 1.4s infinite;
+[data-sky="stars"].is-visible .sky-stars {
+  animation: fade-in 1.2s ease-out both;
 }
 
-[data-sky="draw"].is-visible .ridge {
-  animation: draw-line 1.4s cubic-bezier(0.6, 0, 0.2, 1) 0.9s both;
+.sky-band .shooting-star {
+  animation: none;
 }
 
-[data-sky="draw"].is-visible .arc-2 {
-  animation-delay: 0.2s, 1.6s;
+.sky-band.is-visible .shooting-star {
+  animation: shooting-star 11s linear infinite;
 }
 
-[data-sky="draw"].is-visible .arc-3 {
-  animation-delay: 0.4s, 1.8s;
+/* Variant 2 – star trails: a long exposure that builds up, then keeps turning */
+.sky-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-[data-sky="draw"].is-visible .mark-dot {
-  animation: dot-in 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) 1.1s both;
+.trail {
+  fill: none;
+  stroke: var(--frost);
+  vector-effect: non-scaling-stroke;
+}
+
+.is-visible .trail {
+  animation: draw-line 2.6s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+[data-sky="trails"]:not(.is-visible) .trail {
+  opacity: 0;
+}
+
+.trail-field {
+  animation: mark-turn 120s linear infinite;
+}
+
+/* Variant 3 – constellations: stars appear, lines join them, names fade in */
+.figure-star {
+  fill: var(--frost);
+}
+
+.figure-line {
+  stroke: var(--frost);
+  stroke-opacity: 0.55;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.figure-label {
+  fill: var(--dim-haze);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+[data-sky="constellations"]:not(.is-visible) .constellation {
+  opacity: 0;
+}
+
+.is-visible .figure-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dot-in 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both, twinkle 3s ease-in-out 2s infinite alternate-reverse;
+}
+
+.is-visible .figure-line {
+  animation: draw-line 0.7s ease-out both;
+}
+
+.is-visible .figure-label {
+  animation: fade-in 1s ease-out both;
 }
 
 @keyframes draw-line {
@@ -617,6 +677,12 @@ body.light-mode .theme-icon-moon {
 @keyframes dot-in {
   from {
     transform: scale(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
 }
 
