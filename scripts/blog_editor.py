@@ -92,8 +92,9 @@ def slugify(title):
     return slug[:70].rstrip("-")
 
 
-def make_post_page(title, published, body):
+def make_post_page(title, published, body, summary=""):
     title_html = escape(title)
+    summary_html = escape(summary, quote=True)
     date_label = published.strftime("%B %d, %Y")
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -101,24 +102,34 @@ def make_post_page(title, published, body):
 \t<meta charset="utf-8" />
 \t<meta name="viewport" content="width=device-width, initial-scale=1" />
 \t<title>{title_html} | Telmuun Davaadalai</title>
+\t<meta name="description" content="{summary_html}" />
+\t<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
 \t<link rel="preconnect" href="https://fonts.googleapis.com" />
 \t<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 \t<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-\t<link rel="stylesheet" href="../assets/css/fontawesome-all.min.css" />
 \t<link rel="stylesheet" href="../assets/css/portfolio.css" />
 </head>
 <body>
+\t<script src="../assets/js/theme.js"></script>
 \t<header class="site-header">
 \t\t<div class="site-header-inner">
 \t\t\t<a class="brand" href="../index.html#projects">TELMUUN DAVAADALAI</a>
 \t\t\t<nav class="top-nav" aria-label="Section Menu">
 \t\t\t\t<a class="nav-link" href="../index.html#about">About</a>
 \t\t\t\t<a class="nav-link" href="../index.html#work">Work</a>
-\t\t\t\t<a class="nav-link" href="../blog.html">Blogs</a>
-\t\t\t\t<a class="nav-link active" href="../blog.html">Blog</a>
+\t\t\t\t<a class="nav-link active" href="../blog.html" aria-current="page">Blogs</a>
+\t\t\t\t<a class="nav-link" href="../index.html#projects">Projects</a>
 \t\t\t\t<a class="nav-link" href="../index.html#contact">Contact</a>
 \t\t\t</nav>
-\t\t\t<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">🌙</button>
+\t\t\t<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">
+\t\t\t\t<svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+\t\t\t\t\t<circle cx="12" cy="12" r="4"></circle>
+\t\t\t\t\t<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+\t\t\t\t</svg>
+\t\t\t\t<svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+\t\t\t\t\t<path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
+\t\t\t\t</svg>
+\t\t\t</button>
 \t\t</div>
 \t</header>
 \t<main class="content-shell blog-shell">
@@ -135,18 +146,6 @@ def make_post_page(title, published, body):
 \t\t\t</article>
 \t\t</div>
 \t</main>
-\t<script>
-\t\tconst themeToggle = document.getElementById('themeToggle');
-\t\tconst prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-\t\tdocument.body.classList.toggle('light-mode', !prefersDark);
-\t\tdocument.body.classList.toggle('dark-mode', prefersDark);
-\t\tthemeToggle.textContent = prefersDark ? '☀️' : '🌙';
-\t\tthemeToggle.addEventListener('click', () => {{
-\t\t\tconst isLight = document.body.classList.toggle('light-mode');
-\t\t\tdocument.body.classList.toggle('dark-mode', !isLight);
-\t\t\tthemeToggle.textContent = isLight ? '🌙' : '☀️';
-\t\t}});
-\t</script>
 </body>
 </html>
 '''
@@ -191,7 +190,7 @@ def publish_post(payload):
     posts.sort(key=lambda post: post.get("sort_date", ""), reverse=True)
 
     POSTS_DIR.mkdir(parents=True, exist_ok=True)
-    post_path.write_text(make_post_page(title, published, clean_body), encoding="utf-8")
+    post_path.write_text(make_post_page(title, published, clean_body, summary), encoding="utf-8")
     POST_INDEX.parent.mkdir(parents=True, exist_ok=True)
     temporary_index = POST_INDEX.with_suffix(".json.tmp")
     temporary_index.write_text(json.dumps(posts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

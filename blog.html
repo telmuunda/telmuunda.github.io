@@ -3,14 +3,16 @@
 	<head>
 		<title>Blog | Telmuun Davaadalai</title>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Physics blog posts by Telmuun Davaadalai, with a monthly physics and astronomy news story from ScienceDaily." />
+		<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-		<link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
 		<link rel="stylesheet" href="assets/css/portfolio.css" />
 	</head>
 	<body>
+		<script src="assets/js/theme.js"></script>
 		<header class="site-header">
 			<div class="site-header-inner">
 				<a class="brand" href="index.html#projects">TELMUUN DAVAADALAI</a>
@@ -36,22 +38,23 @@
 		<main class="content-shell blog-shell">
 			<section class="section" id="blog-home">
 				<!-- Add longer-form posts here through the local blog editor. -->
-				<div class="eyebrow"><strong>News</strong></div>
+				<h1>Blog</h1>
+				<h2 class="section-title">News</h2>
 				<div class="blog-featured">
 					<article class="blog-featured-card">
 						<span class="featured-badge" id="news-month">Physics &amp; astronomy news</span>
-						<h2><a class="featured-story-title" id="news-title" href="https://www.sciencedaily.com/news/space_time/astronomy/" target="_blank" rel="noopener noreferrer">Loading the latest science story...</a></h2>
+						<h3><a class="featured-story-title" id="news-title" href="https://www.sciencedaily.com/news/space_time/astronomy/" target="_blank" rel="noopener noreferrer">Loading the latest science story...</a></h3>
 						<p id="news-summary" aria-live="polite">The monthly feature is being loaded.</p>
 						<p class="blog-meta" id="news-source"></p>
-						<a class="blog-link" id="news-link" href="https://www.sciencedaily.com/news/space_time/astronomy/" target="_blank" rel="noopener noreferrer">Read the original report</a>
+						<p class="news-link-line"><a class="blog-link" id="news-link" href="https://www.sciencedaily.com/news/space_time/astronomy/" target="_blank" rel="noopener noreferrer">Read the original report</a></p>
 					</article>
 				</div>
 
-				<h2>Blogs</h2>
+				<h2 class="section-title">Blogs</h2>
 				<div class="blog-list">
 				</div>
 				<p class="blog-meta" id="blog-error" role="alert" hidden></p>
-				<p class="blog-meta">News source: <a href="https://www.sciencedaily.com/" target="_blank" rel="noopener noreferrer">ScienceDaily</a>.</p>
+				<p class="blog-meta">News source: <a class="inline-link" href="https://www.sciencedaily.com/" target="_blank" rel="noopener noreferrer">ScienceDaily</a>.</p>
 				<aside class="news-footnote" aria-label="Why follow the news">
 					<p><strong>Why should you care about the news?</strong> In general, competitions take some inspiration from major breakthroughs that happened recently. And also, it's fascinating.</p>
 				</aside>
@@ -59,29 +62,29 @@
 		</main>
 
 		<script>
-			const themeToggle = document.getElementById('themeToggle');
-			const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+			// Parse a YYYY-MM-DD string as a local date, so it does not shift a day across time zones.
+			function formatLocalDate(value) {
+				const [year, month, day] = String(value).split('-').map(Number);
+				if (!year || !month || !day) return value;
+				return new Date(year, month - 1, day).toLocaleDateString('en-US', {
+					year: 'numeric',
+					month: 'long',
+					day: 'numeric',
+				});
+			}
 
-			document.body.classList.toggle('light-mode', !prefersDark);
-			document.body.classList.toggle('dark-mode', prefersDark);
-			themeToggle.addEventListener('click', () => {
-				const isLight = document.body.classList.toggle('light-mode');
-				document.body.classList.toggle('dark-mode', !isLight);
-			});
-		</script>
-		<script>
 			fetch('assets/data/physics-news.json')
 				.then((response) => {
 					if (!response.ok) throw new Error('News data is unavailable');
 					return response.json();
 				})
 				.then(({ month, story }) => {
-					document.getElementById('news-month').textContent = `Physics & astronomy news · ${month}`;
+					document.getElementById('news-month').textContent = `Physics & astronomy news, ${month}`;
 					const titleLink = document.getElementById('news-title');
 					titleLink.textContent = story.title;
 					titleLink.href = story.url;
 					document.getElementById('news-summary').textContent = story.summary;
-					document.getElementById('news-source').textContent = `${story.category} · ${story.published_at} · ScienceDaily`;
+					document.getElementById('news-source').textContent = `${story.category}, ${formatLocalDate(story.published_at)}, ScienceDaily`;
 					document.getElementById('news-link').href = story.url;
 				})
 				.catch(() => {
@@ -119,7 +122,7 @@
 						summary.textContent = post.summary;
 						const linkLabel = document.createElement('span');
 						linkLabel.className = 'blog-link';
-						linkLabel.textContent = 'Read article →';
+						linkLabel.textContent = 'Read article';
 						contentLink.append(title, summary, linkLabel);
 						article.append(date, contentLink);
 						list.append(article);
