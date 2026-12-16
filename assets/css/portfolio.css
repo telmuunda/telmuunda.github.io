@@ -374,13 +374,22 @@ body.light-mode .theme-icon-moon {
 
 .work-row {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  --logo: clamp(3rem, 10vw, 4.5rem);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) var(--logo);
   gap: 0.5rem 2rem;
   padding: 1.5rem 0;
 }
 
 .work-row h3 {
   margin: 0;
+}
+
+.site-logo {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+  width: var(--logo);
+  height: var(--logo);
 }
 
 .work-row p {
@@ -954,7 +963,18 @@ p.blog-meta {
   }
 
   .work-row {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) var(--logo);
+    column-gap: 1.25rem;
+  }
+
+  .work-row > h3,
+  .work-row > div {
+    grid-column: 1;
+  }
+
+  .site-logo {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
 
   h3 {
